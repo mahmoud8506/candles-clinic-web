@@ -1,0 +1,12 @@
+# Render alternative. `plan: starter` is the always-on (paid) plan;
+# the free plan sleeps after inactivity and takes about a minute to wake.
+services:
+  - type: web
+    name: candles-clinic-demo
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 8771

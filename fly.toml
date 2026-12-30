@@ -1,0 +1,21 @@
+# Always-on trial deployment (no sleep). Rename `app` to whatever is free.
+app = "candles-clinic-demo"
+primary_region = "cdg"
+
+[build]
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8771"
+
+[http_service]
+  internal_port = 8771
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "512mb"
